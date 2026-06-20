@@ -4,6 +4,7 @@ import InputAdornment from "@mui/material/InputAdornment";
 import TextField from "@mui/material/TextField";
 import ArrowIcon from "@mui/icons-material/ArrowForward";
 import { useState } from "react";
+import { useNavigate } from "react-router";
 const ColorButton = styled(Button)(({ theme }) => ({
   color: theme.palette.getContrastText(indigo[500]),
   // @ts-ignore
@@ -16,6 +17,7 @@ const ColorButton = styled(Button)(({ theme }) => ({
 }));
 
 export default function Add() {
+    let navigate = useNavigate();
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState(0);
   return (
@@ -59,7 +61,10 @@ export default function Add() {
             },
               body: JSON.stringify({title, price}),
 
-          });
+          }).then(() => {
+            navigate("/")
+          }
+          )
         }}
         sx={{ ml: "300px", mt: "10px" }}
       >
